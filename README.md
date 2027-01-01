@@ -23,6 +23,10 @@ Open the URL shown in the terminal (usually http://localhost:5173).
 - **Bridge** — side-by-side themes (emptiness/māyā, satori/mokṣa, kōan/inquiry, …)
 - **Inquire** — kōans and “Who am I?” prompts with a private reflection journal (localStorage)
 - **Sit** — meditation timer with gentle bell
+- **Manifestation** (`#manifestation`) — accounts of letting go, evidence on acceptance and coincidence, and an adjustable probability example.
+- **Donald Hoffman** (`#hoffman`) — an interactive comparison of perception and usefulness, the fitness argument, its critics and conscious realism.
+
+Both readings support English, Hindi, Telugu and Tamil. For example, open `/?lang=te#hoffman` to read in Telugu. The exercises run in the browser without any AI service or account.
 
 Not a substitute for a teacher or tradition — a quiet mirror for your own seeing.
 

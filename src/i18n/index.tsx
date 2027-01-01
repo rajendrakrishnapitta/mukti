@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { languageFromWindow, syncLanguageInUrl } from "../lib/appLanguageUrl";
 import { en } from "./messages/en";
 import { hi } from "./messages/hi";
@@ -57,28 +57,25 @@ interface LanguageContextValue {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<AppLanguage>(() => {
-    const lang = loadLanguage();
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = lang;
-      try {
-        localStorage.setItem(STORAGE_KEY, lang);
-      } catch {
-        /* ignore */
-      }
-      if (languageFromWindow()) syncLanguageInUrl(lang);
+  const [language, setLanguageState] = useState<AppLanguage>(loadLanguage);
+
+  useEffect(() => {
+    const restoreLanguage = () => setLanguageState(loadLanguage());
+    window.addEventListener("popstate", restoreLanguage);
+    return () => window.removeEventListener("popstate", restoreLanguage);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    try {
+      localStorage.setItem(STORAGE_KEY, language);
+    } catch {
+      /* The URL still carries the selected language when storage is unavailable. */
     }
-    return lang;
-  });
+  }, [language]);
 
   const setLanguage = (lang: AppLanguage) => {
     setLanguageState(lang);
-    try {
-      localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      /* ignore */
-    }
-    document.documentElement.lang = lang;
     syncLanguageInUrl(lang);
   };
 
