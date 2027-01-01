@@ -1,4 +1,5 @@
-export type ViewId = "home" | "practice" | "dialogue" | "journey";
+export const viewIds = ["home", "dialogue", "journey", "practice", "manifestation", "hoffman"] as const;
+export type ViewId = (typeof viewIds)[number];
 
 /** Passed from Explore, Inquire, or elsewhere into Dialogue */
 export interface DialogueRequest {
@@ -18,10 +19,3 @@ export interface DialogueRequest {
   /** Open Great philosophers tab with this thinker */
   philosopherId?: string;
 }
-
-export const views: { id: ViewId; label: string; subtitle: string }[] = [
-  { id: "home", label: "Today", subtitle: "Daily wisdom" },
-  { id: "dialogue", label: "Dialogue", subtitle: "Ask anything" },
-  { id: "journey", label: "Journey", subtitle: "Guided reading" },
-  { id: "practice", label: "Sit", subtitle: "Meditation" },
-];

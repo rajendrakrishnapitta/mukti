@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useLanguage } from "../i18n";
-import type { ViewId } from "../types";
+import { viewIds, type ViewId } from "../types";
+import { research } from "../data/research";
 import { LanguageSelect } from "./LanguageSelect";
 import { PwaInstallHint } from "./PwaInstallHint";
 import styles from "./Layout.module.css";
@@ -11,12 +12,10 @@ interface LayoutProps {
   children: ReactNode;
 }
 
-const VIEW_IDS: ViewId[] = ["home", "dialogue", "journey", "practice"];
-
 export function Layout({ view, onNavigate, children }: LayoutProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
-  const navItems = VIEW_IDS.map((id) => {
+  const navItems = viewIds.map((id) => {
     const nav = t.nav;
     switch (id) {
       case "home":
@@ -25,6 +24,11 @@ export function Layout({ view, onNavigate, children }: LayoutProps) {
         return { id, label: nav.dialogue, subtitle: nav.dialogueSub };
       case "journey":
         return { id, label: nav.journey, subtitle: nav.journeySub };
+      case "manifestation":
+      case "hoffman": {
+        const { label, sub } = research[language][id];
+        return { id, label, subtitle: sub };
+      }
       case "practice":
         return { id, label: nav.sit, subtitle: nav.sitSub };
     }
